@@ -58,7 +58,7 @@ body.page-home { background: var(--primary-color); }
 .hero-section {
   min-height: 100vh;
   background-color: var(--primary-color);
-  background-image: url("photo/image header1.JPG");
+  background-image: url("photo/image header.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
