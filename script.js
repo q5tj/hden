@@ -78,7 +78,8 @@ const animateOnScroll = () => {
 
     if (itemTop < window.innerHeight && itemBottom > 0) {
       item.style.opacity = "1"
-      item.style.transform = "translateY(0)"
+      // Clear the inline transform so the CSS hover lift still works
+      item.style.transform = ""
     }
   })
 }
@@ -93,17 +94,32 @@ document.querySelectorAll(".menu-item").forEach((item) => {
 // Run animation on scroll and load
 window.addEventListener("scroll", animateOnScroll)
 window.addEventListener("load", animateOnScroll)
-// Back to Top Button Functionality
-const backToTopBtn = document.getElementById("backToTop");
+// Back to Top Button + hide menu header on scroll
+const backToTopBtn = document.getElementById("backToTop")
+const menuHeader = document.getElementById("menuHeader")
+let scrollTicking = false
+
+function handleScroll() {
+  const y = window.scrollY
+  if (backToTopBtn) backToTopBtn.classList.toggle("show", y > 350)
+  if (menuHeader) document.body.classList.toggle("header-collapsed", y > 120)
+  scrollTicking = false
+}
 
 window.addEventListener("scroll", () => {
-  if (window.scrollY > 300) {
-    backToTopBtn.classList.add("show");
-  } else {
-    backToTopBtn.classList.remove("show");
+  if (!scrollTicking) {
+    window.requestAnimationFrame(handleScroll)
+    scrollTicking = true
   }
-});
+}, { passive: true })
 
-backToTopBtn.addEventListener("click", () => {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+if (backToTopBtn) {
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" })
+  })
+}
+
+// Footer year — always the current year
+document.querySelectorAll(".footer-year").forEach((el) => {
+  el.textContent = new Date().getFullYear()
+})

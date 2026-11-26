@@ -104,7 +104,7 @@
     }
     </script>
 </head>
-<body>
+<body class="page-home">
   
     <div class="language-switcher">
         <button onclick="switchLanguage('en')" class="lang-btn active" id="lang-en">EN</button>
@@ -113,9 +113,15 @@
 
     <div class="hero-section">
         <div class="hero-content">
-            <img src="photo/hden-logo.png" alt="HDen Coffee Logo" class="logo">
-            <a href="menu.html" class="menu-btn" data-en="Browse Menu" data-ar="تصفح القائمة">Browse Menu</a>
-        <a href="https://maps.app.goo.gl/9dtxfU2RJf5KmADk8" target="_blank" rel="noopener noreferrer" class="menu-btn" data-en="Location" data-ar="موقعنا">Location</a>
+            <div class="logo-wrap">
+                <div class="logo-ring-2"></div>
+                <div class="logo-ring"></div>
+                <img src="photo/hden-logo.png" alt="HDen Coffee Logo" class="logo">
+            </div>
+            <div class="menu-buttons-wrapper">
+                <a href="menu.html" class="menu-btn primary-btn" data-en="Browse Menu" data-ar="تصفح القائمة">Browse Menu</a>
+                <a href="https://maps.app.goo.gl/9dtxfU2RJf5KmADk8" target="_blank" rel="noopener noreferrer" class="menu-btn" data-en="Location" data-ar="موقعنا">Location</a>
+            </div>
         </div>
         
     <div class="social-media">
@@ -131,16 +137,14 @@
     </div>
   </div>
 
-    <!-- <footer>
+  <footer>
     <div class="footer-content">
-      <p class="footer-copyright">&copy; 2025 Wekad | All rights reserved.</p>
+      <p class="footer-copyright">&copy; <span class="footer-year">2026</span> Hden Coffee | All rights reserved.</p>
       <div class="footer-dev">
-        <span><a href="https://wa.me/966578661535" target="_blank">برمجة وتطوير | 966578661535</a></span>
-       
+        <span><a href="https://wa.me/966578661535" target="_blank" rel="noopener noreferrer">برمجة وتطوير | 966578661535</a></span>
       </div>
     </div>
   </footer>
- -->
   <script async data-explicit-opt-in="true" data-cookie-opt-in="true" data-deployment-id="dpl_3cyQajujqhj9JETS6v1GKqRKJe7Z" src="https://vercel.live/_next-live/feedback/feedback.js"></script>
   <script src="script.js"></script>
 </body>
